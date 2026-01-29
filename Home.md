@@ -2,7 +2,7 @@
 
 ## Main Functions
 
-To require it, do: `require`{.func}`"windows.h"`
+To require it, do: `require``"windows.h"`
 
 ``` func
 ToWindowProc(hWnd, lfnc) -> userdata
@@ -11,7 +11,7 @@ ToWindowProc(hWnd, lfnc) -> userdata
 Converts a Lua function into a Win32 `WNDPROC`. Keeps the closure alive.
 [Important: if the garbage collector collects the closure while the
 window is still active, the WNDPROC becomes invalid and your application
-may crash.]{.note}
+may crash.]
 
 ``` func
 Num2Addr(int) -> userdata
@@ -41,7 +41,7 @@ Addr2Val(userdata(nativeFuncPtr), returnType, {argTypes}) -> lfnc
 
 Converts a native function pointer into a safe Lua closure. LWindows
 internally handles up to 16 arguments. [Arguments beyond this limit will
-raise an error.]{.note}
+raise an error.]
 
 ``` func
 Addr2Val(userdata, valueType) -> anyValue
@@ -61,37 +61,37 @@ it fails.
 
 [Internally, closures registered as WinProc receive the messages and
 must return `DefWindowProc` if unhandled. LWindows automatically routes
-messages by `HWND` and class name.]{.note}
+messages by `HWND` and class name.]
 
 ## Type Aliases
 
-- `i`{.alias} or `integer`{.alias}
-- `ir`{.alias} or `integerref`{.alias}
-- `n`{.alias} or `number`{.alias}
-- `nr`{.alias} or `numberref`{.alias}
-- `s`{.alias} or `string`{.alias}
-- `u`{.alias} or `userdata`{.alias}
-- `b`{.alias} or `boolean`{.alias}
-- `br`{.alias} or `booleanref`{.alias}
-- `p`{.alias} or `lightuserdata`{.alias}
-- `v`{.alias} or `void`{.alias}
+- `i` or `integer`
+- `ir` or `integerref`
+- `n` or `number`
+- `nr` or `numberref`
+- `s` or `string`
+- `u` or `userdata`
+- `b` or `boolean`
+- `br` or `booleanref`
+- `p` or `lightuserdata`
+- `v` or `void`
 
 [\*ref\* types are references, used to pass and update values directly
-in memory.]{.note}
+in memory.]
 
 ## Common Constants and Macros
 
-- `MB_OK`{.keyword}, `MB_YESNO`{.keyword} - MessageBox types
-- `WS_OVERLAPPEDWINDOW`{.keyword}, `WS_CHILD`{.keyword},
-  `WS_VISIBLE`{.keyword} - Window styles
-- `SW_SHOW`{.keyword}, `SW_HIDE`{.keyword} - ShowWindow commands
-- `COLOR_WINDOW`{.keyword}, `COLOR_BTNFACE`{.keyword} - Predefined
+- `MB_OK`, `MB_YESNO` - MessageBox types
+- `WS_OVERLAPPEDWINDOW`, `WS_CHILD`,
+  `WS_VISIBLE` - Window styles
+- `SW_SHOW`, `SW_HIDE` - ShowWindow commands
+- `COLOR_WINDOW`, `COLOR_BTNFACE` - Predefined
   colors
-- `IDC_ARROW`{.keyword}, `IDC_HAND`{.keyword} - Predefined cursors
-- `IDI_APPLICATION`{.keyword}, `IDI_WARNING`{.keyword} - Predefined
+- `IDC_ARROW`, `IDC_HAND` - Predefined cursors
+- `IDI_APPLICATION`, `IDI_WARNING` - Predefined
   icons
-- `CS_HREDRAW`{.keyword}, `CS_VREDRAW`{.keyword} - Window class styles
-- `WM_DESTROY`{.keyword}, `WM_COMMAND`{.keyword} - Window messages
+- `CS_HREDRAW`, `CS_VREDRAW` - Window class styles
+- `WM_DESTROY`, `WM_COMMAND` - Window messages
 
 ## Advanced Tips and Safety
 
