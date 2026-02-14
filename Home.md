@@ -2,7 +2,7 @@
 
 ## Main Functions
 
-To require it, do: `require``"windows.h"`
+To require it, do: `require`"windows.h"`
 
 ``` func
 ToWindowProc(hWnd, lfnc) -> userdata
