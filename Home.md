@@ -61,14 +61,6 @@ basic types and pointers; any invalid access produces a safe Lua error
 instead of crashing.
 
 ``` func
-LoopMessages() -> boolean
-```
-
-Processes the Windows message queue until the application closes.
-Returns `true` if it finishes correctly, or `nil` and an error code if
-it fails.
-
-``` func
 CopyAddr( [userdata | string] src, [int] size, [opt, bool] switch ) -> userdata | string
 ```
 
@@ -85,6 +77,23 @@ Writes raw bytes directly into a destination memory address from a Lua string or
 userdata source. The number of bytes written is either inferred from the string
 length or explicitly provided. All writes are protected; invalid memory access
 raises a Lua error instead of crashing the process.
+
+``` func
+GetLuaStateAddr() -> userdata
+```
+
+Returns the raw address of the current lua_State as a lightuserdata value.
+This exposes the internal Lua state pointer for advanced native integration,
+debugging, or low-level hooking. No validation or safety checks are performed
+beyond type wrapping.
+
+``` func
+LoopMessages() -> boolean
+```
+
+Processes the Windows message queue until the application closes.
+Returns `true` if it finishes correctly, or `nil` and an error code if
+it fails.
 
 [Internally, closures registered as WinProc receive the messages and
 must return `DefWindowProc` if unhandled. LWindows automatically routes
