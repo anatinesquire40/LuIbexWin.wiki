@@ -68,6 +68,24 @@ Processes the Windows message queue until the application closes.
 Returns `true` if it finishes correctly, or `nil` and an error code if
 it fails.
 
+``` func
+CopyAddr( [userdata | string] src, [int] size, [opt, bool] switch ) -> userdata | string
+```
+
+Copies a fixed number of bytes from a source string or userdata into a new buffer.
+The return type depends on the source type and the optional switch flag, allowing
+conversion between raw memory (userdata) and Lua strings. All memory accesses are
+protected; invalid reads raise a Lua error instead of crashing the process.
+
+``` func
+WriteAddr( [userdata] dest, [userdata | string] src, [int] size)
+```
+
+Writes raw bytes directly into a destination memory address from a Lua string or
+userdata source. The number of bytes written is either inferred from the string
+length or explicitly provided. All writes are protected; invalid memory access
+raises a Lua error instead of crashing the process.
+
 [Internally, closures registered as WinProc receive the messages and
 must return `DefWindowProc` if unhandled. LWindows automatically routes
 messages by `HWND` and class name.]
