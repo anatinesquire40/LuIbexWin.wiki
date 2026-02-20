@@ -50,7 +50,8 @@ The trampolineCallback args are this:
 ``` func
 function trampolineCallback( [userdata] func_addr, [userdata] argsany, [userdata] argsdouble, [bool] isret_double, [int] nargs, [callable_func] call)
 ```
-# -------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
 ``` func
 Addr2Val(userdata, [string] valueType) -> anyValue
 ```
