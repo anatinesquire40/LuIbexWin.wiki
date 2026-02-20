@@ -38,7 +38,7 @@ Val2Addr( [int/bool/number] val ) -> userdata
 ``` func
 Val2Addr( nil, [int] size, [opt, bool] rawmem ) -> string -- if rawmem is true then -> userdata
 ```
-
+# Addr2Val Native Function
 ``` func
 Addr2Val( [userdata] nativeFuncPtr, [string] returnType, [table] argTypes, [opt, callable_func] trampolineCallback) -> lfnc
 ```
@@ -50,7 +50,7 @@ The trampolineCallback args are this:
 ``` func
 function trampolineCallback( [userdata] func_addr, [userdata] argsany, [userdata] argsdouble, [bool] isret_double, [int] nargs, [callable_func] call)
 ```
-
+# Addr2Val Read Memory
 
 ``` func
 Addr2Val(userdata, [string] valueType) -> anyValue
