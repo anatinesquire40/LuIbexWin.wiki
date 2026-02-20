@@ -36,7 +36,7 @@ Creates a memory/userdata block from a Lua value:
 - Table → recursive binary blob
 
 ``` func
-Addr2Val(userdata(nativeFuncPtr), returnType, {argTypes}) -> lfnc
+Addr2Val(userdata(nativeFuncPtr), returnType, {argTypes}, [opt] trampolineCallback) -> lfnc
 ```
 
 Converts a native function pointer into a safe Lua closure. LWindows
