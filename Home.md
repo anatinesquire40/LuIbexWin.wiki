@@ -109,9 +109,6 @@ messages by `HWND` and class name.]
 - `p` or `lightuserdata`
 - `v` or `void`
 
-[\*ref\* types are references, used to pass and update values directly
-in memory.]
-
 ## Common Constants and Macros
 
 - `MB_OK`, `MB_YESNO` - MessageBox types
