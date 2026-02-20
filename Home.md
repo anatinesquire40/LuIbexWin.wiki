@@ -66,13 +66,10 @@ messages by `HWND` and class name.]
 ## Type Aliases
 
 - `i` or `integer`
-- `ir` or `integerref`
 - `n` or `number`
-- `nr` or `numberref`
 - `s` or `string`
 - `u` or `userdata`
 - `b` or `boolean`
-- `br` or `booleanref`
 - `p` or `lightuserdata`
 - `v` or `void`
 
