@@ -4,7 +4,7 @@
 
 To require it, do: `require"windows.h"`
 
-``` func
+``` lua
 ToWindowProc( [userdata] hWnd, [callable_func] lfnc) -> userdata
 ```
 
