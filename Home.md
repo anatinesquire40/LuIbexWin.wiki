@@ -13,33 +13,33 @@ Converts a Lua function into a Win32 `WNDPROC`. Keeps the closure alive.
 window is still active, the WNDPROC becomes invalid and your application
 may crash.]
 
-``` func
+``` lua
 Num2Addr(int) -> userdata
 ```
 
 Converts an integer into `userdata` representing a pointer.
 
-``` func
+``` lua
 Addr2Num(userdata) -> int
 ```
 
 Converts a `userdata` containing a pointer into an integer.
 
-``` func
+``` lua
 Val2Addr( [any] arg1, [int] arg2, [bool] arg3 )
 ```
 Creates a memory/userdata block from a Lua value:
 
 - Int, Number, Boolean → simple copy
-``` func
+``` lua
 Val2Addr( [int/bool/number] val ) -> userdata
 ```
 - Nil + size → empty buffer
-``` func
+``` lua
 Val2Addr( nil, [int] size, [opt, bool] rawmem ) -> string -- if rawmem is true then -> userdata
 ```
 # Addr2Val Native Function
-``` func
+``` lua
 Addr2Val( [userdata] nativeFuncPtr, [string] returnType, [table] argTypes, [opt, callable_func] trampolineCallback) -> lfnc
 ```
 
@@ -47,12 +47,12 @@ Converts a native function pointer into a safe Lua closure. LWindows
 internally handles up to 16 arguments. [Arguments beyond this limit will
 raise an error.]
 The trampolineCallback args are this:
-``` func
+``` lua
 function trampolineCallback( [userdata] func_addr, [userdata] argsany, [userdata] argsdouble, [bool] isret_double, [int] nargs, [callable_func] call)
 ```
 # Addr2Val Read Memory
 
-``` func
+``` lua
 Addr2Val(userdata, [string] valueType) -> anyValue
 ```
 
@@ -60,7 +60,7 @@ Reads memory from a pointer and returns the specified Lua type. Supports
 basic types and pointers; any invalid access produces a safe Lua error
 instead of crashing.
 
-``` func
+``` lua
 CopyAddr( [userdata | string] src, [int] size, [opt, bool] switch ) -> userdata | string
 ```
 
@@ -78,7 +78,7 @@ userdata source. The number of bytes written is either inferred from the string
 length or explicitly provided. All writes are protected; invalid memory access
 raises a Lua error instead of crashing the process.
 
-``` func
+``` lua
 GetLuaStateAddr() -> userdata
 ```
 
@@ -87,7 +87,7 @@ This exposes the internal Lua state pointer for advanced native integration,
 debugging, or low-level hooking. No validation or safety checks are performed
 beyond type wrapping.
 
-``` func
+``` lua
 LoopMessages() -> boolean
 ```
 
@@ -159,7 +159,7 @@ messages by `HWND` and class name.]
 ```
 ## Minimal Window Example in Lua with LWindows
 
-
+```lua
     require "windows.h"
 
     local function onButtonClick(hwnd)
@@ -216,7 +216,7 @@ messages by `HWND` and class name.]
     ShowWindow(hwnd, SW_SHOW)
     UpdateWindow(hwnd)
     LoopMessages()
-
+```
 This example creates a simple window with a button. `LoopMessages()`
 processes events. Message routing and closure management are handled
 internally by LWindows.
