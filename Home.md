@@ -139,7 +139,7 @@ messages by `HWND` and class name.]
 
 ## Quick Example
 
-
+```lua
     require"windows.h"
     local k32 = GetModuleHandle("kernel32.dll")
     local GetTickCount_addr = GetProcAddress(k32, "GetTickCount")
@@ -156,7 +156,7 @@ messages by `HWND` and class name.]
     if getComputerName(nameBuf, sizeRef) then
         print("PC:", nameBuf)
     end
-
+```
 ## Minimal Window Example in Lua with LWindows
 
 
