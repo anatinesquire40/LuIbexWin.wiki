@@ -5,7 +5,7 @@
 To require it, do: `require"windows.h"`
 
 ``` func
-ToWindowProc(hWnd, lfnc) -> userdata
+ToWindowProc( [userdata] hWnd, [callable_func] lfnc) -> userdata
 ```
 
 Converts a Lua function into a Win32 `WNDPROC`. Keeps the closure alive.
@@ -38,7 +38,6 @@ Val2Addr( [int/bool/number] val ) -> userdata
 ``` func
 Val2Addr( nil, [int] size, [opt, bool] rawmem ) -> string -- if rawmem is true then -> userdata
 ```
-- Table → recursive binary blob
 
 ``` func
 Addr2Val( [userdata] nativeFuncPtr, [string] returnType, [table] argTypes, [opt, callable_func] trampolineCallback) -> lfnc
@@ -47,10 +46,13 @@ Addr2Val( [userdata] nativeFuncPtr, [string] returnType, [table] argTypes, [opt,
 Converts a native function pointer into a safe Lua closure. LWindows
 internally handles up to 16 arguments. [Arguments beyond this limit will
 raise an error.]
-The trampolineCallback args are this: ( [userdata] func_addr, [userdata] argsany, [userdata] argsdouble, [bool] isret_double, [int] nargs, [callable_func] call)
-
+The trampolineCallback args are this:
 ``` func
-Addr2Val(userdata, valueType) -> anyValue
+function trampolineCallback( [userdata] func_addr, [userdata] argsany, [userdata] argsdouble, [bool] isret_double, [int] nargs, [callable_func] call)
+```
+# -------------------------------------------------------------------------------------------------------------------------------------------------------
+``` func
+Addr2Val(userdata, [string] valueType) -> anyValue
 ```
 
 Reads memory from a pointer and returns the specified Lua type. Supports
