@@ -43,7 +43,7 @@ Val2Addr( nil, [int] size, [opt, bool] rawmem ) -> string -- if rawmem is true t
 Addr2Val( [userdata] nativeFuncPtr, [string] returnType, [table] argTypes, [opt, callable_func] trampolineCallback) -> lfnc
 ```
 
-Converts a native function pointer into a safe Lua closure. LWindows
+Converts a native function pointer into a safe Lua closure. LuIbexWin
 internally handles up to 16 arguments. [Arguments beyond this limit will
 raise an error.]
 The trampolineCallback args are this:
@@ -96,7 +96,7 @@ Returns `true` if it finishes correctly, or `nil` and an error code if
 it fails.
 
 [Internally, closures registered as WinProc receive the messages and
-must return `DefWindowProc` if unhandled. LWindows automatically routes
+must return `DefWindowProc` if unhandled. LuIbexWin automatically routes
 messages by `HWND` and class name.]
 
 ## Type Aliases
@@ -125,14 +125,14 @@ messages by `HWND` and class name.]
 
 ## Advanced Tips and Safety
 
-- LWindows uses SEH (`__try/__except`) so memory faults don't crash Lua.
+- LuIbexWin uses SEH (`__try/__except`) so memory faults don't crash Lua.
 - Keep alive the closures you pass to Win32 while the window exists.
 - Value references are managed via `Val2Addr` to pass and update memory
   directly.
 - Avoid passing more than 16 arguments to `Addr2Val` for native
   functions.
 - Return `DefWindowProc` in callbacks if a message is not handled.
-- LWindows routes messages by HWND and class name automatically,
+- LuIbexWin routes messages by HWND and class name automatically,
   allowing multiple controls without conflicts.
 - You don't need to specify `sizeof` for standard structs (RECT, POINT,
   WINDOWPLACEMENT).
@@ -140,7 +140,7 @@ messages by `HWND` and class name.]
 ## Quick Example
 
 ```lua
-    require"windows.h"
+    require"ibexwin.h"
     local k32 = GetModuleHandle("kernel32.dll")
     local GetTickCount_addr = GetProcAddress(k32, "GetTickCount")
     local gettick = Addr2Val(Num2Addr(GetTickCount_addr), "integer", {})
@@ -157,10 +157,10 @@ messages by `HWND` and class name.]
         print("PC:", nameBuf)
     end
 ```
-## Minimal Window Example in Lua with LWindows
+## Minimal Window Example in Lua with LuIbexWin
 
 ```lua
-    require "windows.h"
+    require "ibexwin.h"
 
     local function onButtonClick(hwnd)
         MessageBox(hwnd, "Hello world!", "My first window", MB_OK)
@@ -219,4 +219,4 @@ messages by `HWND` and class name.]
 ```
 This example creates a simple window with a button. `LoopMessages()`
 processes events. Message routing and closure management are handled
-internally by LWindows.
+internally by LuIbexWin.
