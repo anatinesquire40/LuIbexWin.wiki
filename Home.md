@@ -1,8 +1,8 @@
-# LWindows --- Complete Cheat-Sheet
+# LuIbexWin --- Complete Cheat-Sheet
 
 ## Main Functions
 
-To require it, do: `require"windows.h"`
+To require it, do: `require"ibexwin.h"`
 
 ``` lua
 ToWindowProc( [userdata] hWnd, [callable_func] lfnc) -> userdata
