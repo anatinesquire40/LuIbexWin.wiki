@@ -48,7 +48,11 @@ internally handles up to 16 arguments. [Arguments beyond this limit will
 raise an error.]
 The trampolineCallback args are this:
 ``` lua
-function trampolineCallback( [userdata] func_addr, [table] argttable , [userdata] argsany, [userdata] argsdouble, [userdata] argsfloat32, [bool] isret_double, [bool] isret_float32, [int] nargs) -> [userdata] (void*/double/float(*native_function)() -> void*/double/float)
+function trampolineCallback( [userdata] func_addr, [table] argttable , [userdata] argsany, [userdata] argsdouble, [userdata] argsfloat32, [bool]
+isret_double, [bool] isret_float32, [int] nargs) -> 
+```
+``` C
+[userdata] (void*/double/float(*native_function)() -> void*/double/float)
 ```
 # Addr2Val Read Memory
 
