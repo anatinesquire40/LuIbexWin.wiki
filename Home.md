@@ -48,7 +48,7 @@ internally handles up to 16 arguments. [Arguments beyond this limit will
 raise an error.]
 The trampolineCallback args are this:
 ``` lua
-function trampolineCallback( [userdata] func_addr, [table] argttable , [userdata] argsany, [userdata] argsdouble, [bool] isret_double, [int] nargs, [callable_func] call)
+function trampolineCallback( [userdata] func_addr, [table] argttable , [userdata] argsany, [userdata] argsdouble, [userdata] argsfloat32, [bool] isret_double, [bool] isret_float32, [int] nargs) -> [userdata] (void*/double/float(*native_function)() -> void*/double/float)
 ```
 # Addr2Val Read Memory
 
@@ -71,15 +71,6 @@ protected; invalid reads raise a Lua error instead of crashing the process.
 
 ``` func
 WriteAddr( [userdata] dest, [userdata | string] src, [int] size)
-```
-
-Writes raw bytes directly into a destination memory address from a Lua string or
-userdata source. The number of bytes written is either inferred from the string
-length or explicitly provided. All writes are protected; invalid memory access
-raises a Lua error instead of crashing the process.
-
-``` lua
-GetLuaStateAddr() -> userdata
 ```
 
 Returns the raw address of the current lua_State as a lightuserdata value.
