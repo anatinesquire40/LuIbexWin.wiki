@@ -95,7 +95,8 @@ messages by `HWND` and class name.]
 ## Type Aliases
 
 - `i` or `integer`
-- `n` or `number`
+- `d` or `double`
+- `f` or `float`
 - `s` or `string`
 - `u` or `userdata`
 - `b` or `boolean`
