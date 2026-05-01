@@ -40,20 +40,38 @@ Val2Addr( nil, [int] size, [opt, bool] rawmem ) -> string -- if rawmem is true t
 ```
 # Addr2Val Native Function
 ``` lua
-Addr2Val( [userdata] nativeFuncPtr, [string] returnType, [table] argTypes, [opt, callable_func] trampolineCallback) -> lfnc
+Addr2Val( [userdata] nativeFuncPtr, [string] returnType, [table] argTypes, [opt, callable_func] trampolineCallback, [opt, callable_func] clean) -> lfnc
 ```
 
 Converts a native function pointer into a safe Lua closure. LuIbexWin
 internally handles up to 16 arguments. [Arguments beyond this limit will
 raise an error.]
-The trampolineCallback args are this:
+The trampoline callback args are this:
 ``` lua
 function trampolineCallback( [userdata] func_addr, [table] argttable , [userdata] argsany, [userdata] argsdouble, [userdata] argsfloat32, [bool]
 isret_double, [bool] isret_float32, [int] nargs) -> 
 [userdata] (void*/double/float(*native_function)() -> void*/double/float)
 ```
+The trampoline callback replaces the internal dispatcher completely.
+
+The default dispatcher is responsible for:
+
+· selecting the correct function signature based on argument names
+· resolving how parameters must be interpreted for the call
+· preparing the runtime call context (register/stack layout metadata)
+· performing a direct invocation without generating any executable stub
+
 # Addr2Val Read Memory
 
+This callback allows you to fully override the dispatch process and instead return a custom generated trampoline (executable stub) ready for direct execution.
+
+The clean callback args are this:
+``` lua
+function clean( [userdata] native_function )
+```
+The clean callback is executed after the native call finishes.
+
+Used to free or invalidate the generated trampoline code, preventing memory leaks from dynamically allocated executable stubs.
 ``` lua
 Addr2Val(userdata, [string] valueType) -> anyValue
 ```
