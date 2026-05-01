@@ -70,12 +70,12 @@ function clean( [userdata] native_function )
 The clean callback is executed after the native call finishes.
 
 Used to free or invalidate the generated trampoline code, preventing memory leaks from dynamically allocated executable stubs.
-``` lua
-Addr2Val(userdata, [string] valueType) -> anyValue
-```
 
 # Addr2Val Read Memory
 
+``` lua
+Addr2Val(userdata, [string] valueType) -> anyValue
+```
 Reads memory from a pointer and returns the specified Lua type. Supports
 basic types and pointers; any invalid access produces a safe Lua error
 instead of crashing.
