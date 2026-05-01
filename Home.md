@@ -61,8 +61,6 @@ The default dispatcher is responsible for:
 · preparing the runtime call context (register/stack layout metadata)
 · performing a direct invocation without generating any executable stub
 
-# Addr2Val Read Memory
-
 This callback allows you to fully override the dispatch process and instead return a custom generated trampoline (executable stub) ready for direct execution.
 
 The clean callback args are this:
@@ -75,6 +73,8 @@ Used to free or invalidate the generated trampoline code, preventing memory leak
 ``` lua
 Addr2Val(userdata, [string] valueType) -> anyValue
 ```
+
+# Addr2Val Read Memory
 
 Reads memory from a pointer and returns the specified Lua type. Supports
 basic types and pointers; any invalid access produces a safe Lua error
